@@ -4,6 +4,7 @@ struct word{
 	size_t pos = 0;
 	size_t lenght = 0;
 	std::string str;
+	std::string tail;
 };
 void Enter_str(std::string& str) {
 	std::getline(std::cin, str);
@@ -20,6 +21,8 @@ word Find_word(std::string &str,std::string &delim,size_t &pos) {
 	word_str.lenght = end_pos - start_pos;
 	word_str.pos = start_pos;
 	word_str.str = str.substr(start_pos, word_str.lenght);
+	word_str.tail = str.substr(end_pos, 1);
+	if (word_str.tail == "")word_str.tail = " ";
 	return word_str;
 	
 }
@@ -58,14 +61,10 @@ word Find_not_num_word(std::string& str, std::string& delim, size_t &pos) {
 }
 void Swap_num_and_word(std::string &str,word num_word, word not_num_word) {
 
-	if (num_word.pos > not_num_word.pos) {
-		str.replace(num_word.pos, num_word.lenght,not_num_word.str);
-		str.replace(not_num_word.pos, not_num_word.lenght, num_word.str);
-	}
-	else {
-		str.replace(not_num_word.pos, not_num_word.lenght, num_word.str);
-		str.replace(num_word.pos, num_word.lenght, not_num_word.str);
-	}
+	str.erase(num_word.pos, num_word.lenght + 1);
+	str.insert(not_num_word.pos, num_word.tail);
+	str.insert(not_num_word.pos, num_word.str);
+	
 
 }
 void Swap_whole_num_and_words(std::string &str,std::string &delim) {
